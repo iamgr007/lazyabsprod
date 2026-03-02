@@ -1,0 +1,175 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-xl);
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.card:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: var(--shadow-card), 0 0 40px rgba(168, 85, 247, 0.1);
+}
+
+.cover {
+    position: relative;
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-md);
+    overflow: hidden;
+}
+
+.coverOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.card:hover .coverOverlay {
+    opacity: 1;
+}
+
+.playIcon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transform: scale(0.8);
+    transition: transform var(--transition-spring);
+}
+
+.card:hover .playIcon {
+    transform: scale(1);
+}
+
+.trackNumber {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+.waveformPreview {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 30px;
+    opacity: 0.4;
+}
+
+.bar {
+    width: 3px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 1px;
+    min-height: 4px;
+}
+
+.card:hover .bar {
+    animation: barPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes barPulse {
+    from {
+        transform: scaleY(0.7);
+    }
+
+    to {
+        transform: scaleY(1.2);
+    }
+}
+
+.info {
+    padding: var(--space-lg);
+}
+
+.title {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.artist {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.genre {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent-purple-light);
+    background: rgba(168, 85, 247, 0.1);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.duration {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.nftBadge {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.1);
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nftDot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cover {
+        height: 180px;
+    }
+}
